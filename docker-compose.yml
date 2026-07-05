@@ -19,9 +19,7 @@ services:
     environment:
       VITE_GRAPHQL_URL: http://graphjin:8080/api/v1/graphql
     command: >
-      sh -lc "corepack enable &&
-      pnpm install &&
-      pnpm --filter frontend dev --host 0.0.0.0 --port 5173"
+      sh -lc "npm install && npm --filter frontend dev --host 0.0.0.0 --port 5173"
     volumes:
       - ./:/workspace
     ports:
