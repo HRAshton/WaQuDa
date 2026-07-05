@@ -14,8 +14,8 @@ services:
     working_dir: /workspace
     depends_on:
       - graphjin
-    environment:
-      VITE_GRAPHQL_URL: http://graphjin:8080/api/v1/graphql
+    # environment:
+    #   VITE_PROXY_TARGET: http://graphjin:8080
     command: >
       sh -lc "npm install -g pnpm &&
       pnpm install &&
