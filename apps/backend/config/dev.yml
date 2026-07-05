@@ -1,0 +1,20 @@
+sources:
+  - name: characters
+    kind: database
+    type: mysql
+    default: true
+    connection_string: "readonly:readonly@tcp(192.168.31.105:3306)/acore_characters"
+    access:
+      read: public
+      write: blocked
+      delete: blocked
+
+  - name: world
+    kind: database
+    type: mysql
+    default: false
+    connection_string: "readonly:readonly@tcp(192.168.31.105:3306)/acore_world"
+    access:
+      read: public
+      write: blocked
+      delete: blocked

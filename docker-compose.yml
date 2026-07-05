@@ -1,0 +1,10 @@
+services:
+  graphjin:
+    image: dosco/graphjin:latest
+    container_name: graphjin_api
+    restart: on-failure
+    command: "serve"
+    volumes:
+      - ./apps/backend/config:/config
+    ports:
+      - "8080:8080"
