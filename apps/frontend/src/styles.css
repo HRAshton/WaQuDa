@@ -1,0 +1,543 @@
+:root {
+  color: #17211d;
+  background: #f4f2ed;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button {
+  font: inherit;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: minmax(280px, 340px) 1fr;
+  min-height: 100vh;
+}
+
+.character-panel {
+  background: #15241f;
+  color: #f7f1e5;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-height: 100vh;
+  padding: 28px 20px;
+}
+
+.content-panel {
+  min-width: 0;
+  padding: 32px;
+}
+
+.panel-heading h2,
+.character-summary h1,
+.quest-section h2,
+.empty-state h2,
+.error-panel h2 {
+  margin: 0;
+}
+
+.eyebrow {
+  color: #9f7c3b;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  margin: 0 0 6px;
+  text-transform: uppercase;
+}
+
+.character-list {
+  display: grid;
+  gap: 8px;
+  overflow: auto;
+}
+
+.character-option {
+  align-items: start;
+  background: transparent;
+  border: 1px solid rgba(247, 241, 229, 0.16);
+  border-radius: 8px;
+  color: inherit;
+  cursor: pointer;
+  display: grid;
+  gap: 4px;
+  min-height: 88px;
+  padding: 12px;
+  text-align: left;
+}
+
+.character-option:hover,
+.character-option.selected {
+  background: rgba(247, 241, 229, 0.08);
+  border-color: #cf9f45;
+}
+
+.character-name {
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.character-meta,
+.character-last-seen,
+.muted {
+  color: #6f7772;
+}
+
+.character-panel .character-meta,
+.character-panel .character-last-seen {
+  color: #d0c6b5;
+  font-size: 0.82rem;
+}
+
+.dashboard {
+  display: grid;
+  gap: 24px;
+  margin: 0 auto;
+  max-width: 1180px;
+}
+
+.character-summary {
+  align-items: end;
+  border-bottom: 1px solid #ded8cc;
+  display: flex;
+  gap: 24px;
+  justify-content: space-between;
+  padding-bottom: 24px;
+}
+
+.character-summary h1 {
+  font-size: clamp(2rem, 4vw, 4rem);
+  line-height: 1;
+}
+
+.character-summary p {
+  color: #515b55;
+  margin: 10px 0 0;
+}
+
+.character-summary dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin: 0;
+}
+
+.character-summary dt,
+.stat dt {
+  color: #6f7772;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.character-summary dd,
+.stat dd {
+  margin: 4px 0 0;
+}
+
+.stats-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.stat {
+  background: #ffffff;
+  border: 1px solid #e4ded2;
+  border-radius: 8px;
+  padding: 18px;
+}
+
+.stat dd {
+  font-size: 2rem;
+  font-weight: 900;
+}
+
+.quest-section {
+  display: grid;
+  gap: 14px;
+}
+
+.section-heading {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.section-heading span {
+  background: #e6dac3;
+  border-radius: 999px;
+  color: #483817;
+  font-weight: 800;
+  min-width: 36px;
+  padding: 5px 10px;
+  text-align: center;
+}
+
+.quest-list {
+  display: grid;
+  gap: 12px;
+}
+
+.quest-card {
+  background: #ffffff;
+  border: 1px solid #e4ded2;
+  border-radius: 8px;
+  padding: 18px;
+}
+
+.quest-card-header {
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+.quest-card h3 {
+  font-size: 1rem;
+  margin: 0;
+}
+
+.quest-card-header p,
+.quest-description {
+  color: #515b55;
+  margin: 6px 0 0;
+}
+
+.quest-description {
+  line-height: 1.55;
+  max-width: 80ch;
+}
+
+.timer {
+  align-self: start;
+  background: #173d35;
+  border-radius: 999px;
+  color: #ffffff;
+  flex: 0 0 auto;
+  font-weight: 800;
+  padding: 6px 10px;
+}
+
+.objectives {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.objective-copy {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.progress-track {
+  background: #e8e2d7;
+  border-radius: 999px;
+  height: 8px;
+  margin-top: 5px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  background: #b68a37;
+  height: 100%;
+}
+
+.progress-fill.complete {
+  background: #28735f;
+}
+
+.empty-state,
+.error-panel,
+.loading-shell {
+  background: #ffffff;
+  border: 1px solid #e4ded2;
+  border-radius: 8px;
+  margin: 0 auto;
+  max-width: 780px;
+  padding: 24px;
+}
+
+.error-panel {
+  align-items: center;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+.secondary-button {
+  background: #15241f;
+  border: 0;
+  border-radius: 8px;
+  color: #ffffff;
+  cursor: pointer;
+  font-weight: 800;
+  padding: 10px 14px;
+}
+
+.loading-shell {
+  display: grid;
+  gap: 16px;
+}
+
+.loading-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.loading-line,
+.loading-card {
+  animation: pulse 1.4s ease-in-out infinite;
+  background: #e5ded0;
+  border-radius: 8px;
+}
+
+.loading-line {
+  height: 22px;
+  width: 70%;
+}
+
+.loading-line.wide {
+  height: 40px;
+  width: 100%;
+}
+
+.loading-line.short {
+  width: 45%;
+}
+
+.loading-card {
+  height: 110px;
+}
+
+.compact {
+  margin-bottom: 0;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 860px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .character-panel {
+    min-height: auto;
+  }
+
+  .content-panel {
+    padding: 20px;
+  }
+
+  .character-summary,
+  .quest-card-header,
+  .error-panel {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .stats-grid,
+  .loading-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+input,
+select {
+  background: #ffffff;
+  border: 1px solid #d8d1c3;
+  border-radius: 8px;
+  color: #17211d;
+  font: inherit;
+  min-height: 40px;
+  padding: 8px 10px;
+  width: 100%;
+}
+
+input:focus,
+select:focus {
+  border-color: #9f7c3b;
+  outline: 2px solid rgba(159, 124, 59, 0.18);
+}
+
+.sidebar-search {
+  display: grid;
+  gap: 6px;
+}
+
+.sidebar-search span,
+.filters-panel label span {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.sidebar-search input {
+  background: rgba(247, 241, 229, 0.08);
+  border-color: rgba(247, 241, 229, 0.22);
+  color: #f7f1e5;
+}
+
+.sidebar-search input::placeholder {
+  color: #c7bdad;
+}
+
+.sidebar-pagination,
+.pagination-controls {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+}
+
+.sidebar-pagination button,
+.pagination-controls button {
+  background: #f7f1e5;
+  border: 0;
+  border-radius: 8px;
+  color: #15241f;
+  cursor: pointer;
+  font-weight: 800;
+  min-height: 36px;
+  padding: 8px 10px;
+}
+
+.sidebar-pagination button:disabled,
+.pagination-controls button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.sidebar-pagination span {
+  color: #d0c6b5;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+.filters-panel {
+  background: #ffffff;
+  border: 1px solid #e4ded2;
+  border-radius: 8px;
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+}
+
+.filter-row {
+  align-items: end;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 2fr repeat(3, minmax(150px, 1fr));
+}
+
+.filter-row.compact-row {
+  grid-template-columns: repeat(3, minmax(120px, 180px)) 1fr;
+}
+
+.filters-panel label {
+  display: grid;
+  gap: 6px;
+}
+
+.pagination-controls {
+  justify-content: flex-end;
+}
+
+.pagination-controls span {
+  color: #515b55;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.quest-title-line {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.status-badge {
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 900;
+  padding: 4px 8px;
+  text-transform: uppercase;
+}
+
+.status-badge.available {
+  background: #28735f;
+}
+
+.status-badge.unavailable {
+  background: #8b4a32;
+}
+
+.status-badge.inprogress {
+  background: #9f7c3b;
+}
+
+.status-badge.completed {
+  background: #34465b;
+}
+
+.quest-meta-row {
+  color: #6f7772;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-top: 12px;
+}
+
+.quest-meta-row span {
+  background: #f1ece2;
+  border-radius: 999px;
+  padding: 5px 9px;
+}
+
+@media (max-width: 1020px) {
+  .filter-row,
+  .filter-row.compact-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .pagination-controls {
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 620px) {
+  .filter-row,
+  .filter-row.compact-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.quest-list-sentinel {
+  color: #6f7772;
+  font-weight: 700;
+  padding: 10px 0 2px;
+  text-align: center;
+}

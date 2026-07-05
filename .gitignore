@@ -1,2 +1,9 @@
 apps/backend/config/.graphjin
 apps/backend/config/queries
+.idea
+node_modules
+apps/*/node_modules
+apps/frontend/dist
+apps/frontend/.vite
+*.tsbuildinfo
+apps/frontend/*.log

@@ -13,3 +13,23 @@ It is not recommended to use it on public servers.
 
 ## Installation
 
+Install frontend dependencies:
+
+```sh
+pnpm install
+```
+
+Start the GraphJin backend:
+
+```sh
+docker compose up
+```
+
+Start the React frontend:
+
+```sh
+pnpm dev
+```
+
+The frontend reads GraphQL from `VITE_GRAPHQL_URL`, defaulting to`n`/api/v1/graphql`. In development, Vite proxies that path to`n`http://localhost:8080/api/v1/graphql`, so browser requests stay same-origin`nand avoid CORS preflight failures.
+
