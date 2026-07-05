@@ -31,5 +31,6 @@ Start the React frontend:
 pnpm dev
 ```
 
-The frontend reads GraphQL from `VITE_GRAPHQL_URL`, defaulting to`n`/api/v1/graphql`. In development, Vite proxies that path to`n`http://localhost:8080/api/v1/graphql`, so browser requests stay same-origin`nand avoid CORS preflight failures.
+The frontend reads GraphQL from `VITE_GRAPHQL_URL`, defaulting to `/api/v1/graphql`. In development, Vite proxies that
+path to `http://localhost:8080/api/v1/graphql`, so browser requests stay same-origin and avoid CORS preflight failures.
 
