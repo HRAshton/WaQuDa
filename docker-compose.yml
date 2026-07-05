@@ -14,8 +14,8 @@ services:
     working_dir: /workspace
     depends_on:
       - graphjin
-    # environment:
-    #   VITE_PROXY_TARGET: http://graphjin:8080
+    environment:
+      VITE_PROXY_TARGET: http://192.168.31.105:7956
     command: >
       sh -lc "npm install -g pnpm &&
       pnpm install &&
